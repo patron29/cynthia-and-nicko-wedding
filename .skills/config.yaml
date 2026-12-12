@@ -1,0 +1,55 @@
+# cynthia-and-nicko-wedding — .skills system config.
+# Every value below traces to a real repo file. There is no manifest,
+# test config, lint config, CI, docs/ tree, or CONTRIBUTING/CHANGELOG —
+# sources and docs list only files that exist.
+
+project: cynthia-and-nicko-wedding
+version: 0.1.0
+root_index: SKILLS.md
+config: .skills/config.yaml
+
+sources:
+  - SKILLS.md
+  - README.md
+  - index.html
+  - styles.css
+  - .muse/skills/cynthia-and-nicko-wedding/SKILL.md
+
+paths:
+  rules:
+    - .skills/rules/coding-standards.md
+    - .skills/rules/testing-guidelines.md
+    - .skills/rules/security-rules.md
+  agents:
+    - .skills/agents/code-reviewer.md
+    - .skills/agents/test-generator.md
+    - .skills/agents/refactor-specialist.md
+    - .skills/agents/security-auditor.md
+  prompts:
+    - .skills/prompts/adr-generator.prompt.md
+    - .skills/prompts/bug-analysis.prompt.md
+    - .skills/prompts/skills/cynthia-and-nicko-wedding.md
+  docs:
+    - SKILLS.md
+    - README.md
+    - index.html
+    - styles.css
+
+gates:
+  # No automated gates exist. The manual preview below must pass before
+  # submitting.
+  - command: python3 -m http.server 8000
+    note: serve repo root, visit all nine pages, click every nav link on
+      every page, exercise photos lightbox + registry filters/sort + RSVP
+      overlay; console shows only the Google Fonts request
+
+schedules: [] # no cron/CI schedules; fully static site
+
+protected:
+  - path: all nine index.html headers/footers/nav blocks
+    rule: Header, nav, and footer are hand-copied on all nine pages —
+      change all nine in one commit, never one alone.
+  - path: rsvp/index.html submit behavior, registry/index.html buttons
+    rule: Inert archive behavior is deliberate — RSVP submit shows the
+      archive note, registry "Add to cart" stays presentational. No real
+      endpoints without the owner.
