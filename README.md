@@ -48,6 +48,33 @@ Built November 23, 2026. All assets are local; nothing hotlinks The Knot.
   that RSVPs closed May 31, 2025 and the wedding has taken place. Nothing is
   submitted anywhere.
 
+## Run locally
+
+No install or build step is needed — there is no `package.json`, lockfile,
+or bundler. Serve the repo root as static files:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000 (home) and subpaths such as
+http://localhost:8000/photos/ and http://localhost:8000/our-story/.
+All HTML, `styles.css`, and `images/` are served as-is; that serve is
+the production artifact.
+
+## Deploy
+
+Deploy the repo root to any static host (GitHub Pages, Netlify, Vercel
+static, or similar) with no build command and the repo root as the
+publish directory. Pushing `main` releases hosts connected to this
+repository. This repo has no `.vercel/project.json` and no
+`vercel.json`, so no Vercel linkage is claimed.
+
+No environment variables are read. `.env` files are gitignored; see
+`.env.example`. There is no test or lint command configured; production
+verification is the static serve above returning HTTP 200 for `/` and
+each subpage.
+
 ## Known differences from the original
 
 - The Knot's own branding/navigation chrome is not reproduced beyond the
