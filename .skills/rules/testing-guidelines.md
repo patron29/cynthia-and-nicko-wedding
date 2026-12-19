@@ -1,40 +1,72 @@
-# Testing guidelines — cynthia-and-nicko-wedding
+# Testing guidelines
 
-Always-on testing rules for every change. The repo has no test runner, no
-test files, and no test config — verification is a manual browser walk of
-all nine pages.
+What a change must prove before it is submitted, and how tests are written
+here so that a green run means something.
 
-## The only gate
+## What every change needs
 
-Serve the repo root and walk the site by hand:
+- **TG-01** — A change in behaviour ships with a test, in the same change,
+  that fails without it.
+- **TG-02** — A bug fix starts with a test that reproduces the bug. Watch it
+  fail, then fix the code, then watch it pass.
+- **TG-03** — Prove that a new test can fail. Run it against the old code,
+  or break the new code on purpose, and confirm the test notices. A test
+  that cannot fail is worse than no test.
+- **TG-04** — Never delete, skip or weaken a test to get a green run (see
+  AC-12). A skipped test carries, on the line beside it, the reason, who
+  approved it and where it is tracked.
 
-```bash
-cd /Users/npatron/projects/cynthia-and-nicko-wedding
-python3 -m http.server 8000
-# open http://localhost:8000/ and visit /, /our-story/, /photos/,
-# /wedding-party/, /q-a/, /travel/, /things-to-do/, /registry/, /rsvp/
-```
+## What to test
 
-Or curl all nine pages plus `/styles.css` — every one should return 200.
+- **TG-05** — Test behaviour through the interface callers use. Do not
+  assert on private functions, internal call order or log lines.
+- **TG-06** — Cover the ways it goes wrong, not only the way it goes right:
+  invalid input, missing permission, not found, conflict, timeout, partial
+  failure, and the same request arriving twice.
+- **TG-07** — Test the edges of every range: empty, one, the maximum, one
+  past the maximum; the first and last day; zero and negative amounts.
+- **TG-08** — A change to anything that moves money, deletes data or grants
+  access needs a test for the failure in the middle: what state is left when
+  step two of three fails?
 
-## What to check before submitting
+## How to write them
 
-- Click every nav link on every page; confirm the 9-link nav, the correct
-  `class="active"` link, and the `C&N / 8.29.2025` footer on each.
-- Photos: grid renders, lightbox opens, arrows/Esc/click-outside all work.
-- Registry: all three filters + sort work across the 18 gifts; "Add to
-  cart" buttons do nothing outbound.
-- RSVP: overlay flow runs end to end and submit shows the archive note;
-  nothing is submitted anywhere.
-- Dev console: the only expected network call is Google Fonts; no 404s for
-  local `images/` assets or `../styles.css`.
+- **TG-09** — Tests are deterministic. No real network, no real clock, no
+  randomness without a seed, no dependence on the order tests run in or on
+  what another test left behind.
+- **TG-10** — Replace only what you do not own: the network, time, payment
+  and email providers. Prefer a small fake that behaves like the real thing
+  over a mock that records calls. Whatever a fake returns must match what
+  the real service returns, including its error shape.
+- **TG-11** — Name a test for the behaviour and the condition: "declines the
+  booking when the card hold has lapsed", not "test capture 3".
+- **TG-12** — One reason to fail per test. Arrange, act, assert, in that
+  order, with the assertion on the outcome that matters.
+- **TG-13** — Test data is invented. Never real customer data, never a real
+  credential, never production identifiers.
 
-## Rules for new tests
+## Kinds of tests
 
-- Do not invent a test command — none exists. Do not add a test framework,
-  runner, or CI unasked.
-- If the owner asks for automated tests, co-locate them with a documented
-  runner the repo actually gains (manifest + config committed together),
-  and update `SKILLS.md` and `.skills/config.yaml` gates in the same change.
-- Never delete, skip, or weaken a check to make a change pass; a failing
-  manual check blocks submission.
+- **TG-14** — A unit test exercises one module with its neighbours faked.
+  An integration test runs real modules together across a whole flow.
+  Critical flows have at least one integration test, because unit tests with
+  canned answers cannot see how modules disagree.
+- **TG-15** — Extend the existing test harness. Do not add a second
+  framework, runner or style of fake without a decision record.
+
+## Running and reporting
+
+- **TG-16** — Run the whole suite before submitting, not only the tests you
+  touched.
+- **TG-17** — Report the real numbers: how many ran, passed, failed and were
+  skipped. A failure that predates your change is named, not hidden (see
+  AC-13).
+- **TG-18** — Coverage is a floor, not a goal. Do not write tests that
+  execute code without asserting anything in order to raise a number.
+
+## This project's test setup
+
+- **TG-19** — There are no automated tests. Serve the folder and open all nine
+  pages at phone width and at 1280 pixels. Try the menu, the photo viewer
+  (arrows, Escape), the registry filters and sort, and the RSVP steps. No
+  picture may be missing.

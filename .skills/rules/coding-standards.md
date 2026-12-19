@@ -1,52 +1,79 @@
-# Coding standards — cynthia-and-nicko-wedding
+# Coding standards
 
-Always-on rules for every change. Hand-written HTML + one shared
-`styles.css` (~10 KB) + tiny vanilla inline `<script>` blocks. No
-framework, no modules, no bundler, no build step.
+Style, naming and the habits that keep this codebase easy to change. The
+first section holds for any language. The last section is where this
+project records its own conventions.
 
-## Language and strictness
+## Style and naming
 
-- Plain HTML + CSS; vanilla JS only where it already exists. No compiler,
-  no bundler, no lint gate — keep it that way; do not add a build step,
-  include system, framework, or dependency unasked.
-- Change only the files the task needs — except the header/nav/footer,
-  which are hand-copied on all nine pages and must change on all nine in
-  one commit (see below).
-- Inline JS lives only in three pages: `photos/` (65-photo lightbox),
-  `registry/` (18-gift filters + sort), `rsvp/` (overlay flow). All other
-  pages are pure HTML+CSS; keep them that way.
+- **CS-01** — The formatter and linter configuration in the repository is
+  the authority on style. Run them; do not argue with them, and do not
+  hand-format against them.
+- **CS-02** — Match the file you are in: its naming, its layout, its error
+  handling, its test style. Consistency with neighbours beats personal
+  preference.
+- **CS-03** — Name things for what they mean in the problem, not for their
+  type or their history. Spell words out. Use the unit in the name when a
+  number has one (`timeoutMs`, `price_cents`).
+- **CS-04** — Never weaken a compiler, type-checker or linter setting. A
+  suppression is a last resort, covers one line, and carries a comment
+  saying why it is safe.
 
-## Imports and module layout
+## Structure
 
-- One folder per subpage, each with its own `index.html`; subpages link
-  `../styles.css` and use `../`-relative nav links. New pages (owner's call
-  only) follow the same layout.
-- Every page repeats the same header (garland + spray images, `Cynthia &
-  Nicko` title, 9-link nav with `class="active"` on the current page) and
-  the same `C&N / 8.29.2025` footer. Nav active state is `class="active"`
-  only; any new page marks its own link.
-- The only external dependency is Cormorant Garamond via Google Fonts CDN.
-  All images are local under `images/`.
+- **CS-05** — A function does one thing. Keep decisions (pure code) apart
+  from actions (network, disk, clock, database) so the decisions can be
+  tested without the actions.
+- **CS-06** — Check data where it enters the system: requests, files,
+  environment, third-party responses. Check its type, its size and its
+  range. Past that boundary, trust the types.
+- **CS-07** — Handle an error where something useful can be done about it.
+  Never swallow one. An empty `catch` or a bare `except` needs a comment
+  that says why ignoring it is correct.
+- **CS-08** — Anything that can be retried or delivered twice must be safe
+  to run twice. A check followed by a write on shared state needs a guard:
+  a unique constraint, a transaction or a conditional update.
+- **CS-09** — Set a timeout on every call that leaves the process.
+- **CS-10** — Configuration comes from the environment or a config file,
+  never from constants scattered through the code. No value that differs
+  between environments is hard-coded.
 
-## Domain conventions
+## Values that are easy to get wrong
 
-- **Archive behavior is deliberate:** RSVP submit shows the archive note
-  (RSVPs closed May 31, 2025; wedding took place August 29, 2025) and sends
-  nothing anywhere; registry "Add to cart" buttons are presentational with
-  no outbound links. Never wire real endpoints unasked.
-- **Content fidelity:** page text is verbatim from the original The Knot
-  crawl (see `README.md` Sources). Do not reword bios, Q+A, or milestone
-  text as a side effect; do not present the best-effort registry Store
-  attributions as verified data.
-- **Photos:** the grid uses square copies in `images/web/`; the lightbox opens
-  the full-size `images/gallery/full/gallery-NN.jpg`. Give every `<img>` a
-  width and height. Keep `loading="lazy"` on grid images.
-- **The Knot chrome:** only the footer "Created on The Knot" credit exists;
-  do not re-add original-site branding.
+- **CS-11** — Money that is charged or stored is an integer count of the
+  smallest unit (cents), with its currency. Never floating point. Formatting
+  happens at display time only.
+- **CS-12** — Store instants in UTC and convert at the edge. Name the time
+  zone whenever a calendar date depends on one. Ranges are half-open: start
+  included, end excluded.
+- **CS-13** — Build SQL, shell commands, HTML and file paths with the
+  library's safe interface (parameters, argument lists, escaping, path
+  joins), never by gluing strings together (see SEC-04).
 
-## Third-party usage limits
+## Hygiene
 
-- Google Fonts (Cormorant Garamond) is the only allowed external load. No
-  analytics, trackers, backends, or additional CDNs.
-- No asset allowlist file exists; the rule is simpler — every asset must be
-  local under `images/` except the Fonts stylesheet.
+- **CS-14** — No dead code, commented-out code, debug output or stray
+  `TODO` without an owner in a commit.
+- **CS-15** — A comment says why, not what. When you change code, fix or
+  delete the comments it makes untrue.
+- **CS-16** — Add a dependency only when the standard library and existing
+  dependencies cannot reasonably do the job. Say why in the commit message.
+  Commit the lockfile, or pin exact versions where there is none.
+- **CS-17** — Logs carry a scope and an identifier, never a secret and never
+  personal data (see SEC-12).
+- **CS-18** — Do not change a public interface (an API route, a command, a
+  file format, a database column other code reads) without updating every
+  caller and recording it in `CHANGELOG.md`.
+
+## This project's conventions
+
+- **CS-19** — This is a finished archive. Change it only when the owner asks,
+  and do not improve wording, design or code along the way. Page text is copied
+  word for word from the original site.
+- **CS-20** — Plain HTML and one `styles.css`; no build step. Only `photos/`,
+  `registry/` and `rsvp/` have a script.
+- **CS-21** — The header, menu and footer are repeated on all nine pages.
+  Change all nine in one commit. The current page's link has `class="active"`.
+- **CS-22** — Pages show the small copies in `images/web/`; the photo viewer
+  opens the originals. Replace both together, give every `<img>` a width and
+  height, and keep `loading="lazy"` in the photo grid.
