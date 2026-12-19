@@ -23,7 +23,7 @@ workspace:
   name: "Wedding Website Archive"
   slug: "cynthia-and-nicko-wedding"
   description: "A finished copy of a wedding website, kept as a family photo archive"
-  stack: "nine hand-written HTML pages and one stylesheet, with no build step"
+  stack: "nine static HTML pages, two stylesheets and one script, with no build step"
   owner: "the repository owner"
   default_branch: main
   # The one file every assistant reads first.

@@ -77,7 +77,7 @@ owner is told.
 - **SEC-18** — The site collects nothing and sends nothing. The RSVP form ends
   in a note and the registry buttons do nothing, on purpose. Add no form
   target, shop link, analytics or tracker.
-- **SEC-19** — Google Fonts is the only outside service. Pictures are local.
+- **SEC-19** — Pages load nothing from outside: pictures and fonts are local.
 - **SEC-20** — Pages carry `noindex`, and `vercel.json` sends it for every
   file. Changing who can find the site is the owner's decision.
 - **SEC-21** — These are real people's names and photos. Do not copy them into

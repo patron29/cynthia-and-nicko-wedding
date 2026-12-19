@@ -1,7 +1,7 @@
 # Wedding Website Archive
 
 A finished copy of a wedding website, kept as a family photo archive: nine
-hand-written HTML pages and one stylesheet. It should hardly ever change. It
+static HTML pages, two stylesheets and one script. It should hardly ever change. It
 is at https://cynthia-and-nicko-wedding.vercel.app. Open questions go to the
 repository owner.
 

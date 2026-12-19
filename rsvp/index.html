@@ -1,47 +1,36 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Cynthia Espinoza and Nicko Patron's Wedding Website - The Knot</title>
-<link rel="stylesheet" href="../styles.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<title>RSVP | Cynthia Espinoza and Nicko Patron's Wedding</title>
+<link rel="preload" href="/fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/rsvp/rsvp.css">
 </head>
-<body class="rsvp-body">
-<div class="rsvp-overlay">
-  <div class="rsvp-topbar">
-    <span class="rsvp-title">RSVP</span>
-    <a class="rsvp-close" href="../" aria-label="Close">&times;</a>
-  </div>
-  <div class="rsvp-progress"><span></span></div>
-  <div class="rsvp-content">
-    <img class="spray rsvp-spray" src="../images/web/spray-440.webp" srcset="../images/web/spray-440.webp 440w, ../images/web/spray-990.webp 990w" sizes="(max-width: 600px) 220px, 330px" width="2880" height="1347" alt="">
-    <h1 class="rsvp-heading">Cynthia &amp; Nicko&rsquo;s Wedding</h1>
-    <p>If you&rsquo;re responding for you and a guest (or your family), you&rsquo;ll be able to RSVP for your entire group.</p>
-    <form id="rsvp-form">
-      <div class="field">
-        <input type="text" id="fullname" name="fullname" required autocomplete="name" placeholder=" ">
-        <label for="fullname">Full Name</label>
-      </div>
-      <button type="submit" class="btn rsvp-btn" id="rsvp-submit" disabled>Find Your Invitation</button>
-    </form>
-    <p class="rsvp-note" id="rsvp-note" hidden><strong>Our wedding has already taken place, Friday, August 29, 2025.</strong><br>RSVPs closed May 31, 2025. Thank you to everyone who celebrated with us.</p>
-  </div>
+<body>
+<div id="__next">
+<div id="root">
+<div class="css-88yh52">
+<div class="css-gbwc6v">
+<div class="css-ov1ktg">
+<h3 class="css-1ydyk55">RSVP</h3></div><a aria-label="Close" class="button--e44a3 css-qd7qju container--d3518 is-inline--318b2" href="/"><svg aria-hidden="true" height="24" viewbox="0 0 24 24" width="24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2"></path></svg></a></div>
+<div class="css-3pbtsb">
+<div class="progress-bar--ad573">
+<div class="progress--8cfd5" style="width: 3.125%; background-color: rgb(35, 31, 32);"></div></div></div></div>
+<div class="css-n17m1y">
+<div class="css-aiewit">
+<div class="css-11cnz5f"><picture class="css-1ago99h"><img alt="" class="css-1ago99h" sizes="100vw" src="/images/page/spray-2000.webp" srcset="/images/page/spray-1200.webp 1200w, /images/page/spray-2000.webp 2000w, /images/page/spray-3000.webp 3000w"/></picture></div>
+<div class="css-15wedci">
+<div class="css-1ago99h">
+<div aria-hidden="true" aria-live="off" class="container--64f2c body1--5a1d2 type-error--ddaf3 position-bottom--3f6bd is-not-visible--1e30b" role="none"><span class="sr-only--b3925">Error: </span></div>
+<div class="css-2pyzcd">
+<h2 class="css-e7yl3h">Cynthia &amp; Nicko's Wedding</h2>
+<div class="css-16jf9bm">If you're responding for you and a guest (or your family), you'll be able to RSVP for your entire group.</div></div>
+<form>
+<div class="css-17zr8ev">
+<div class="container--dc3a6"><input autocomplete="off" class="input--3183f field-base--b5cb5 body1--5a1d2 base--790e3 ease-out--30c7b input-with-animated-label--c43d4 is-neutral--cded6" id="name" placeholder=" " type="text" value=""/><label class="label--50c4d animated-label--501ac ease-out--30c7b label--5592e body1--5a1d2" for="name">Full Name</label></div></div><button class="css-1ge1dsf" disabled="" style="margin-bottom: 20px;" type="submit">Find Your Invitation</button><p class="closed" hidden="" id="closed" role="status">RSVPs closed on May 31, 2025, and the wedding has taken place. Thank you to everyone who celebrated with us.</p></form></div></div></div></div></div>
 </div>
-<script>
-(function(){
-  var input=document.getElementById('fullname'), btn=document.getElementById('rsvp-submit'),
-      note=document.getElementById('rsvp-note');
-  input.addEventListener('input',function(){ btn.disabled=!input.value.trim(); });
-  document.getElementById('rsvp-form').addEventListener('submit',function(e){
-    e.preventDefault();
-    note.hidden=false;
-    btn.disabled=true;
-  });
-})();
-</script>
+<script src="/site.js" defer></script>
 </body>
 </html>
