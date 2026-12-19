@@ -31,10 +31,11 @@ Built November 23, 2026. All assets are local; nothing hotlinks The Knot.
   from media-api.xogrp.com.
 - Gallery: 65 photos, UUID list in /tmp/gallery.txt, in gallery order.
   Full-size versions verified 65/65 as real JPEG (all over 50 KB) and live in
-  `images/gallery/full/gallery-NN.jpg`. The Photos page uses the full-size
-  files for both the grid (square-cropped by CSS, lazy-loaded) and the
-  lightbox; the smaller 300px thumbnails were dropped at deploy time to keep
-  the upload to one set of files.
+  `images/gallery/full/gallery-NN.jpg`. The Photos page shows
+  small copies in the grid and the full-size files in the lightbox.
+- `images/web/` holds small WebP copies of every picture, made with `cwebp -q 78`
+  (gallery and portraits cropped square). Pages show these; the originals stay
+  in `images/` untouched. To change a picture, replace both.
 - Registry: 18 gift items, prices, and statuses came from the live browser visit
   of the original registry page, not from the text crawl (the crawl rendered
   the registry empty). Store attribution per item (The Knot Registry Store /
@@ -47,6 +48,12 @@ Built November 23, 2026. All assets are local; nothing hotlinks The Knot.
   was replicated from the live browser visit. Submitting shows an archive note
   that RSVPs closed May 31, 2025 and the wedding has taken place. Nothing is
   submitted anywhere.
+
+## Search engines
+
+This is a private family archive, so every page carries `noindex`, and
+`vercel.json` sends the same for the photos. That asks search engines to stay
+away; it does not stop anyone who has the link.
 
 ## Run locally
 
@@ -67,8 +74,8 @@ the production artifact.
 Deploy the repo root to any static host (GitHub Pages, Netlify, Vercel
 static, or similar) with no build command and the repo root as the
 publish directory. Pushing `main` releases hosts connected to this
-repository. This repo has no `.vercel/project.json` and no
-`vercel.json`, so no Vercel linkage is claimed.
+repository. This repo has no `.vercel/project.json` so no
+Vercel linkage is claimed.
 
 No environment variables are read. `.env` files are gitignored; see
 `.env.example`. There is no test or lint command configured; production

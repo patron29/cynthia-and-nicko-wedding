@@ -38,9 +38,9 @@ framework, no modules, no bundler, no build step.
   crawl (see `README.md` Sources). Do not reword bios, Q+A, or milestone
   text as a side effect; do not present the best-effort registry Store
   attributions as verified data.
-- **Photos:** the grid uses full-size `images/gallery/full/gallery-NN.jpg`
-  files with CSS square-crop + `loading="lazy"` (thumbnails were dropped at
-  deploy). Keep `loading="lazy"` on grid images.
+- **Photos:** the grid uses square copies in `images/web/`; the lightbox opens
+  the full-size `images/gallery/full/gallery-NN.jpg`. Give every `<img>` a
+  width and height. Keep `loading="lazy"` on grid images.
 - **The Knot chrome:** only the footer "Created on The Knot" credit exists;
   do not re-add original-site branding.
 
