@@ -71,11 +71,12 @@ the production artifact.
 
 ## Deploy
 
-Deploy the repo root to any static host (GitHub Pages, Netlify, Vercel
-static, or similar) with no build command and the repo root as the
-publish directory. Pushing `main` releases hosts connected to this
-repository. This repo has no `.vercel/project.json` so no
-Vercel linkage is claimed.
+The site is on Vercel at https://cynthia-and-nicko-wedding.vercel.app: the repo
+root is served as it is, with no build command, and `vercel.json` adds one
+header.
+
+AI coding assistants start at [SKILLS.md](SKILLS.md); changes follow
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 No environment variables are read. `.env` files are gitignored; see
 `.env.example`. There is no test or lint command configured; production
