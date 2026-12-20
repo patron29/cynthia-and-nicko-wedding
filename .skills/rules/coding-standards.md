@@ -70,10 +70,11 @@ project records its own conventions.
 - **CS-19** — This is a finished archive. Change it only when the owner asks,
   and do not improve wording, design or code along the way. Page text is copied
   word for word from the original site.
-- **CS-20** — Plain HTML and one `styles.css`; no build step. Only `photos/`,
-  `registry/` and `rsvp/` have a script.
-- **CS-21** — The header, menu and footer are repeated on all nine pages.
-  Change all nine in one commit. The current page's link has `class="active"`.
-- **CS-22** — Pages show the small copies in `images/web/`; the photo viewer
-  opens the originals. Replace both together, give every `<img>` a width and
-  height, and keep `loading="lazy"` in the photo grid.
+- **CS-20** — Plain HTML, no build step. `styles.css` serves eight pages,
+  `rsvp/rsvp.css` the RSVP page, and `site.js` all nine. Class names such as
+  `wws-1u3nom5` come from the original site; keep them.
+- **CS-21** — The header, menu and footer are repeated on eight pages (the
+  RSVP page has its own header). Change all eight in one commit.
+- **CS-22** — Pages show the small copies in `images/page/`; the photo viewer
+  opens the originals. Replace both together, give every content `<img>` a
+  width and height, and keep `loading="lazy"` in the photo grid.

@@ -15,3 +15,17 @@ Changed, Deprecated, Removed, Fixed or Security.
   entry point for AI coding assistants, the rules, agents, prompts and
   skills under `.skills/`, the `docs/` tree, adapters for each assistant,
   and a validator that checks the whole system is consistent.
+- The registry shows gift pictures, the notes on the two funds, and the
+  phone filter panel.
+
+### Changed
+
+- All nine pages now follow the original site's own layout, styles and
+  wording, for desktop and phone. The earlier copy was built by hand and had
+  drifted from it.
+- Fonts are served from this site, so pages load nothing from outside.
+
+### Fixed
+
+- Home no longer shows sections the original never had.
+- Registry names, prices, shops and availability match the original.
