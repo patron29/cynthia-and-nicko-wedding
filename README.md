@@ -1,4 +1,4 @@
-# Cynthia & Nicko — Wedding Website
+# Cynthia & Nicko: Wedding Website
 
 A lasting copy of https://www.theknot.com/us/cynthia-espinoza-and-nicko-patron-aug-2025
 (Friday, August 29, 2025, The View at Bluemont), so the site survives if the
@@ -7,16 +7,16 @@ nothing from The Knot or anywhere else.
 
 ## Structure (URLs match the original paths)
 
-- `index.html` — Home
+- `index.html`: Home
 - `our-story/`, `photos/`, `wedding-party/`, `q-a/`, `travel/`,
-  `things-to-do/`, `registry/`, `rsvp/` — one `index.html` each
-- `styles.css` — styles for every page except RSVP
-- `rsvp/rsvp.css` — the RSVP page, which was a separate app on the original
-- `site.js` — phone menu, photo viewer, registry filters, sorting and fund
+  `things-to-do/`, `registry/`, `rsvp/`: one `index.html` each
+- `styles.css`: styles for every page except RSVP
+- `rsvp/rsvp.css`: the RSVP page, which was a separate app on the original
+- `site.js`: phone menu, photo viewer, registry filters, sorting and fund
   notes, and the RSVP note
-- `fonts/` — EB Garamond and Public Sans (SIL Open Font License)
-- `images/page/` — the small WebP copies the pages show
-- `images/gallery/full/` — the 65 photos the viewer opens
+- `fonts/`: EB Garamond and Public Sans (SIL Open Font License)
+- `images/page/`: the small WebP copies the pages show
+- `images/gallery/full/`: the 65 photos the viewer opens
 - The other files in `images/` are originals. `images/web/` holds small copies
   from an earlier version of this site; no page uses them now.
 
@@ -38,7 +38,7 @@ away; it does not stop anyone who has the link.
 
 ## Run locally
 
-No install or build step is needed — there is no `package.json`, lockfile,
+No install or build step is needed. There is no `package.json`, lockfile,
 or bundler. Serve the repo root as static files:
 
 ```bash
