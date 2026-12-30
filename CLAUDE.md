@@ -1,3 +1,17 @@
+# FROZEN: do not change this site
+
+Rule set by the owner, Nicko, on December 29, 2026. It overrides every other
+rule in this repo, including "Take code changes live" and the shared rules
+further down this file.
+
+- This site is a 1:1 copy of the couple's wedding page on The Knot. It stays
+  that way for good.
+- Make no changes unless Nicko asks for a change to this site by name. That
+  covers cleanups, redesigns, wording, punctuation, dependency or tooling
+  updates and shared-rule syncs.
+- Work on "all projects" or "every site" does not include this repo. Skip it.
+- Where a style rule and The Knot's page disagree, The Knot's page wins.
+
 # Claude Code
 
 Claude Code reads this file. Everything shared with other assistants lives

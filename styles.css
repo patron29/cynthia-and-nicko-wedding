@@ -703,6 +703,7 @@ img {max-width:100%;height:auto}
 .menu.open {height: 100vh; visibility: visible;}
 .menu-button {color: inherit; cursor: pointer;}
 .menu-button[aria-expanded="true"] span:nth-child(1), .menu-button[aria-expanded="true"] span:nth-child(4) {opacity: 0;}
+.menu-button[aria-expanded="true"] span:nth-child(2), .menu-button[aria-expanded="true"] span:nth-child(3) {height: 1px;}
 .menu-button[aria-expanded="true"] span:nth-child(2) {transform: rotate(45deg);}
 .menu-button[aria-expanded="true"] span:nth-child(3) {transform: rotate(-45deg);}
 img[data-full] {cursor: pointer;}
@@ -745,5 +746,7 @@ img[data-full] {cursor: pointer;}
 .filters .ends .apply {background: #ff44cb; color: #fff;}
 @media (max-width: 767px) {
   .gift button {min-height: 36px; padding: 6px 18px;}
-  .gift [class*="badge-with-icon--"] .ods-ico {display: none;}
+  .gift .ods-c-badge-\$style-type-strong-call-out .ods-ico {display: none;}
 }
+@media (max-width: 767.98px) {.wide-only {display: none;}}
+@media (min-width: 768px) {.phone-only {display: none;}}
